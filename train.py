@@ -83,6 +83,7 @@ def main():
 
     env_cfg = registry.get_default_config(ENV_NAME)
     apply_mjx_overrides_to_playground_cfg(env_cfg)
+    env_cfg.reward_config.scales.robot_target_qpos = 30.0
     reward_scales = env_cfg.reward_config.scales.to_dict()
     print(f"Веса награды:     {reward_scales}")
     with open(os.path.join(log_dir, "reward_scales.json"), "w") as f:
