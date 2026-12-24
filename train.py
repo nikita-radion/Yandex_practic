@@ -83,6 +83,10 @@ def main():
 
     env_cfg = registry.get_default_config(ENV_NAME)
     apply_mjx_overrides_to_playground_cfg(env_cfg)
+    reward_scales = env_cfg.reward_config.scales.to_dict()
+    print(f"Веса награды:     {reward_scales}")
+    with open(os.path.join(log_dir, "reward_scales.json"), "w") as f:
+        json.dump(reward_scales, f, indent=2)
     raw_env = registry.load(ENV_NAME, config=env_cfg)
 
     brax_env = wrapper_torch.RSLRLBraxWrapper(
@@ -101,6 +105,7 @@ def main():
     cfg_dict["seed"] = args.seed
     cfg_dict["max_iterations"] = args.max_iters
     cfg_dict["save_interval"] = args.save_interval
+    print(f"Начальный learning_rate: {cfg_dict['algorithm']['learning_rate']}")
 
     # Сохраняем конфиг до создания runner'а (construct_algorithm делает pop на actor/critic)
     config_path = os.path.join(log_dir, "config.json")
